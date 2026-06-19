@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+╔══════════════════════════════════════════════════════════════════╗
+║              FRAME — INSTAGRAM VIDEO EDITOR PORTFOLIO            ║
+║                                                                  ║
+║  DEVELOPER GUIDE:                                                ║
+║  ─────────────────                                               ║
+║  • All your videos are in the VIDEOS CONFIG section (bottom)     ║
+║  • Edit your name/handle in the NAV and FOOTER sections          ║
+║  • Update Instagram + WhatsApp links in the CONTACT section      ║
+║  • Stats (100+, 10M+, 1.5yr) are in the HERO section            ║
+║  • Skills list is in the ABOUT section                           ║
+║                                                                  ║
+║  FOLDER STRUCTURE:                                               ║
+║  📁 video editing portfolio/                                     ║
+║     📄 portfolio.html  ← this file                              ║
+║     📁 brand edits/    ← brand video files                      ║
+║     📁 edits/          ← personal edit files                    ║
+╚══════════════════════════════════════════════════════════════════╝
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FRAME — Instagram Video Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!--
+═══════════════════════════════════════════════════════
+  HOW TO ADD YOUR VIDEOS
+═══════════════════════════════════════════════════════
+  1. Create a folder called "videos" next to this file
+  2. Put your .mp4 files inside it
+  3. Rename your files like this:
+       videos/edit1.mp4
+       videos/edit2.mp4
+       videos/edit3.mp4
+       videos/edit4.mp4
+       videos/brand1.mp4
+       videos/brand2.mp4
+       videos/brand3.mp4
+       videos/brand4.mp4
+  4. Done! Open this HTML file in your browser.
+
+  Your folder structure should look like:
+  📁 my-portfolio/
+     📄 portfolio.html   ← this file
+     📁 videos/
+        🎬 edit1.mp4
+        🎬 edit2.mp4
+        🎬 edit3.mp4
+        🎬 edit4.mp4
+        🎬 brand1.mp4
+        🎬 brand2.mp4
+        🎬 brand3.mp4
+        🎬 brand4.mp4
+═══════════════════════════════════════════════════════
+-->
+
+<style>
+/* ================================================================
+   GLOBAL RESET & CSS VARIABLES
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #080808;
+  --white:   #f5f0e8;
+  --cream:   #e8e0d0;
+  --red:     #e63025;
+  --orange:  #f07020;
+  --dim:     #111;
+  --mid:     #252525;
+  --muted:   #606060;
+  --card-w:  58vw;
+
+  /* Global easing curves */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body, 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.028; pointer-events: none; z-index: 9000;
+}
+
+/* ================================================================
+   NAV
+   ================================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 20px;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.92) 0%, transparent 100%);
+  transition: padding 0.4s var(--ease-smooth);
+}
+.nav-logo {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 1.6rem; letter-spacing: 0.12em;
+  color: var(--white); text-decoration: none;
+  transition: opacity 0.25s var(--ease-smooth), letter-spacing 0.4s var(--ease-smooth);
+}
+.nav-logo:hover { opacity: 0.75; letter-spacing: 0.18em; }
+
+.nav-ig {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono, 'Space Mono', 'Courier New', monospace);
+  font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--white); opacity: 0.75; text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 20px;
+  padding: 7px 14px;
+  transition: opacity 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), transform 0.3s var(--ease-spring);
+}
+.nav-ig:hover, .nav-ig:active { opacity: 1; border-color: var(--red); transform: translateY(-1px); }
+.ig-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex-shrink: 0;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 20px 64px; position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 130% 80% at 50% 25%, #1e0707 0%, #080808 60%);
+}
+.phonegrid {
+  position: absolute; inset: 0; overflow: hidden;
+  display: flex; gap: 8px; padding: 8px;
+  opacity: 0.065; animation: pgdrift 22s ease-in-out infinite alternate;
+}
+@keyframes pgdrift {
+  from { transform: translateY(0) scale(1.02); }
+  to   { transform: translateY(-4%) scale(1.05); }
+}
+.pgcol { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.pgcol:nth-child(even) { margin-top: 32px; }
+.pgf { width: 100%; aspect-ratio: 9/16; border-radius: 10px; background: #1c1c1c; }
+.pgf:nth-child(2n) { background: #221010; }
+.pgf:nth-child(3n) { background: #12121e; }
+.hero-grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.05) 0%, transparent 20%, rgba(8,8,8,0.55) 65%, #080808 100%);
+}
+
+/* ── Hero decorative SVG image (film reel) ── */
+.hero-deco {
+  position: absolute;
+  right: -10%; top: 50%;
+  transform: translateY(-50%);
+  width: min(520px, 95vw);
+  opacity: 0.45;
+  pointer-events: none; z-index: 1;
+  animation: reelSpin 40s linear infinite;
+}
+.hero-deco-svg { width: 100%; height: auto; }
+@keyframes reelSpin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+@media (max-width: 600px) {
+  .hero-deco { right: -30%; opacity: 0.2; width: 340px; }
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  animation: fadeSlideUp 0.8s var(--ease-out) 0.1s both;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--red); }
+
+h1 {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: clamp(4rem, 19vw, 9rem);
+  line-height: 0.87; letter-spacing: -0.01em; color: var(--white);
+  margin-bottom: 18px;
+}
+h1 .ln { display: block; overflow: hidden; }
+h1 .ln span { display: block; animation: slideup 1s var(--ease-out) both; }
+h1 .ln:nth-child(1) span { animation-delay: 0.08s; }
+h1 .ln:nth-child(2) span { animation-delay: 0.18s; }
+h1 .ln:nth-child(3) span { animation-delay: 0.28s; }
+@keyframes slideup {
+  from { transform: translateY(110%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.accent { color: var(--red); }
+
+.hero-desc {
+  font-size: 0.88rem; line-height: 1.75; color: var(--cream); opacity: 0.68;
+  max-width: 330px; margin-bottom: 26px;
+  animation: fadeSlideUp 0.9s var(--ease-out) 0.42s both;
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 0.68; transform: none; }
+}
+@keyframes fadein2 {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-stats {
+  display: flex;
+  animation: fadein2 0.9s var(--ease-out) 0.55s both;
+  border-top: 1px solid rgba(255,255,255,0.07); padding-top: 22px;
+}
+.stat { flex: 1; padding-right: 16px; border-right: 1px solid rgba(255,255,255,0.07); margin-right: 16px; }
+.stat:last-child { border-right: none; margin-right: 0; }
+.sn {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 2.2rem; line-height: 1; color: var(--white);
+  transition: color 0.3s var(--ease-smooth);
+}
+.stat:hover .sn { color: var(--red); }
+.sl {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.52rem; letter-spacing: 0.1em; color: var(--muted);
+  text-transform: uppercase; margin-top: 3px;
+}
+
+/* ================================================================
+   TICKER BAR
+   ================================================================ */
+.tbar { background: var(--red); padding: 11px 0; overflow: hidden; white-space: nowrap; }
+.tbar-inner {
+  display: inline-block; animation: ticker 11s linear infinite;
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 0.88rem; letter-spacing: 0.2em; color: #fff;
+}
+.tbar:hover .tbar-inner { animation-play-state: paused; }
+.tbar-inner span { padding: 0 20px; }
+.tbar-inner .dot { color: rgba(0,0,0,0.28); font-size: 0.38rem; vertical-align: middle; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ================================================================
+   SECTION COMMONS
+   ================================================================ */
+section { padding: 60px 20px; }
+.slabel {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.56rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red);
+  margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  opacity: 0; animation: fadeSlideUp 0.7s var(--ease-out) 0.1s forwards;
+}
+.slabel::after { content: ''; flex: 1; height: 1px; background: var(--mid); }
+
+/* ================================================================
+   WORK / FILTER
+   ================================================================ */
+.work-h {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: clamp(2.8rem, 12vw, 5.5rem); line-height: 0.88; margin-bottom: 24px;
+}
+
+.filter-bar {
+  display: flex; gap: 8px; margin-bottom: 28px;
+  overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.fbtn {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 9px 16px; border-radius: 30px; flex-shrink: 0;
+  border: 1px solid var(--mid); background: transparent;
+  color: var(--muted);
+  transition: all 0.35s var(--ease-smooth);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.fbtn:hover { color: var(--white); border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
+.fbtn.active {
+  background: var(--red); border-color: var(--red); color: #fff;
+  box-shadow: 0 4px 20px rgba(230,48,37,0.35);
+}
+.fcount {
+  display: inline-block; background: rgba(255,255,255,0.13);
+  border-radius: 20px; padding: 1px 6px; font-size: 0.48rem;
+  margin-left: 4px; vertical-align: middle; letter-spacing: 0;
+  transition: background 0.3s var(--ease-smooth);
+}
+.fbtn.active .fcount { background: rgba(255,255,255,0.25); }
+
+/* ================================================================
+   REEL SCROLL STRIP
+   ================================================================ */
+.reel-wrap {
+  margin: 0 -20px;
+  padding: 4px 20px 16px;
+  overflow-x: auto; overflow-y: visible;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+}
+.reel-wrap::-webkit-scrollbar { display: none; }
+.reel-wrap:active { cursor: grabbing; }
+
+.reel-row { display: flex; gap: 14px; width: max-content; }
+
+/* ================================================================
+   9:16 VIDEO CARD
+   ================================================================ */
+.pc {
+  width: var(--card-w);
+  aspect-ratio: 9 / 16;
+  position: relative; overflow: hidden;
+  border-radius: 18px; flex-shrink: 0; background: #111;
+  scroll-snap-align: start;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.55);
+  transition: opacity 0.35s var(--ease-smooth),
+              transform 0.5s var(--ease-spring),
+              box-shadow 0.4s var(--ease-smooth);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+.pc:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(230,48,37,0.15);
+}
+.pc:active { transform: scale(0.98); }
+.pc.hidden { display: none; }
+
+/* Video element */
+.pc video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  background: #000;
+  -webkit-transform: translateZ(0); transform: translateZ(0);
+  z-index: 1;
+  transition: opacity 0.5s var(--ease-smooth);
+}
+
+/* Live canvas fallback */
+.pc .live-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 1;
+}
+
+/* Poster thumbnail */
+.pc.has-poster { background-size: cover; background-position: center; }
+
+/* Fallback gradient shown while video loads */
+.pc-fallback {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 3.5rem; letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.05);
+  transition: opacity 0.6s var(--ease-smooth);
+}
+.pc.loaded .pc-fallback { opacity: 0; pointer-events: none; }
+.pc.loaded.has-poster .pc-fallback { opacity: 0 !important; pointer-events: none; }
+
+/* Gradient colours per card — cycles through 8 */
+.pc:nth-child(8n+1) .pc-fallback { background: linear-gradient(160deg,#1c0606,#3a1212,#140808); }
+.pc:nth-child(8n+2) .pc-fallback { background: linear-gradient(160deg,#06061c,#10103a,#060614); }
+.pc:nth-child(8n+3) .pc-fallback { background: linear-gradient(160deg,#061c06,#103a10,#060e06); }
+.pc:nth-child(8n+4) .pc-fallback { background: linear-gradient(160deg,#1c1000,#3a2800,#140e00); }
+.pc:nth-child(8n+5) .pc-fallback { background: linear-gradient(160deg,#1a001c,#36003a,#110014); }
+.pc:nth-child(8n+6) .pc-fallback { background: linear-gradient(160deg,#001c1c,#003a3a,#001212); }
+.pc:nth-child(8n+7) .pc-fallback { background: linear-gradient(160deg,#1c0a00,#3a2200,#140800); }
+.pc:nth-child(8n+8) .pc-fallback { background: linear-gradient(160deg,#0a001c,#220040,#080014); }
+
+/* Gradient overlay so info text is always readable */
+.pov {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(to top,
+    rgba(8,8,8,0.96) 0%,
+    rgba(8,8,8,0.3)  38%,
+    rgba(8,8,8,0.06) 65%,
+    transparent 100%
+  );
+  transition: opacity 0.4s var(--ease-smooth);
+}
+
+/* Play / Pause button */
+.play-btn {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.3s var(--ease-smooth);
+}
+.play-circle {
+  width: 54px; height: 54px;
+  border: 1.5px solid rgba(245,240,232,0.8); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8,8,8,0.3); backdrop-filter: blur(8px);
+  transition: transform 0.35s var(--ease-spring), background 0.3s var(--ease-smooth), border-color 0.3s;
+}
+.play-circle svg { margin-left: 3px; }
+.pc:hover .play-circle { transform: scale(1.08); border-color: rgba(245,240,232,1); }
+.play-btn:active .play-circle { transform: scale(0.9); background: rgba(230,48,37,0.4); }
+
+.pause-icon {
+  display: none; width: 54px; height: 54px;
+  border: 1.5px solid rgba(245,240,232,0.6); border-radius: 50%;
+  align-items: center; justify-content: center; gap: 5px;
+  background: rgba(8,8,8,0.3); backdrop-filter: blur(8px);
+  transition: transform 0.35s var(--ease-spring);
+}
+.pause-icon span { display: block; width: 4px; height: 18px; background: var(--white); border-radius: 2px; }
+.play-btn.playing .play-circle { display: none; }
+.play-btn.playing .pause-icon { display: flex; }
+
+/* Play button visibility */
+@media (hover: hover) {
+  .play-btn         { opacity: 0; }
+  .pc:hover .play-btn { opacity: 1; }
+  .play-btn.playing   { opacity: 0; }
+  .pc:hover .play-btn.playing { opacity: 1; }
+  .mute-btn           { opacity: 0; transition: opacity 0.3s var(--ease-smooth), background 0.2s, border-color 0.2s; }
+  .pc:hover .mute-btn, .pc.hovering .mute-btn { opacity: 1; }
+}
+@media (hover: none) {
+  .play-btn             { opacity: 1; transition: opacity 0.3s var(--ease-smooth); }
+  .play-btn.playing     { opacity: 0; }
+  .mute-btn             { opacity: 1; }
+}
+
+/* Mute button */
+.mute-btn {
+  position: absolute; bottom: 80px; right: 12px; z-index: 4;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(8,8,8,0.55); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s var(--ease-smooth),
+              border-color 0.25s var(--ease-smooth),
+              transform 0.3s var(--ease-spring),
+              opacity 0.3s var(--ease-smooth);
+}
+.mute-btn:hover { transform: scale(1.12); }
+.mute-btn:active { transform: scale(0.9); background: rgba(230,48,37,0.5); }
+.mute-btn.is-muted { border-color: rgba(230,48,37,0.8); }
+.mute-btn.is-muted .sound-waves { display: none; }
+.mute-btn .mute-line { display: none; }
+.mute-btn.is-muted .mute-line { display: block; }
+.mute-btn svg { width: 15px; height: 15px; }
+
+/* Type badge */
+.type-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 4;
+  padding: 4px 10px; border-radius: 20px;
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: transform 0.3s var(--ease-spring);
+}
+.pc:hover .type-badge { transform: translateY(-2px); }
+.type-badge.edit  { background: rgba(230,48,37,0.88);  color: #fff; }
+.type-badge.brand { background: rgba(240,112,32,0.88); color: #fff; }
+
+/* Views tag */
+.vtag {
+  position: absolute; top: 12px; right: 12px; z-index: 4;
+  background: rgba(8,8,8,0.6); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;
+  padding: 3px 9px;
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.52rem; color: var(--white);
+}
+
+/* Card info */
+.pinfo {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 16px 14px; z-index: 3;
+  transition: transform 0.4s var(--ease-out);
+}
+.pc:hover .pinfo { transform: translateY(-4px); }
+.pcat {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.52rem; letter-spacing: 0.15em;
+  color: var(--red); text-transform: uppercase; margin-bottom: 3px;
+}
+.pname {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 1.2rem; letter-spacing: 0.04em; color: var(--white); line-height: 1.1;
+}
+.pdur {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.52rem; color: var(--muted); margin-top: 4px;
+}
+
+/* Swipe hint */
+.swipe-hint {
+  display: flex; align-items: center; gap: 7px; margin-top: 14px;
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+.sarrow { animation: bounce 1.6s ease-in-out infinite; }
+@keyframes bounce { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+/* ================================================================
+   ABOUT SECTION
+   ================================================================ */
+.about-s { background: var(--dim); }
+.agrid { display: flex; flex-direction: column; gap: 44px; }
+
+.avis { display: flex; justify-content: center; position: relative; }
+.aframe {
+  width: 180px; aspect-ratio: 9/16; border-radius: 16px; overflow: hidden;
+  background: var(--mid); position: relative;
+  box-shadow: 0 14px 44px rgba(0,0,0,0.6);
+  transition: transform 0.5s var(--ease-spring), box-shadow 0.4s var(--ease-smooth);
+}
+.aframe:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+}
+.abg {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #1a0808 0%, #2e1010 45%, #0e0505 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.about-svg {
+  width: 85%; height: auto;
+  animation: breathe 5s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.9; }
+  50%       { transform: scale(1.04); opacity: 1; }
+}
+.ainit {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 5.5rem; color: rgba(230,48,37,0.13);
+}
+.a-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--red); }
+
+.expbadge {
+  position: absolute; bottom: -14px; left: calc(50% + 56px);
+  background: var(--red); padding: 14px 16px; border-radius: 10px; text-align: center;
+  box-shadow: 0 8px 24px rgba(230,48,37,0.4);
+  transition: transform 0.4s var(--ease-spring);
+}
+.expbadge:hover { transform: translateY(-4px) scale(1.05); }
+.en {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 2rem; line-height: 1; color: #fff;
+}
+.el {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.5rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.7);
+  text-transform: uppercase; margin-top: 2px;
+}
+
+.atxt h2 {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: clamp(2.2rem,10vw,3.5rem); line-height: 0.95; margin-bottom: 18px;
+}
+.atxt p { font-size: 0.88rem; line-height: 1.8; color: var(--cream); opacity: 0.68; margin-bottom: 12px; }
+
+.spills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+.sp {
+  padding: 6px 12px; border: 1px solid var(--mid); border-radius: 30px;
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.55rem; letter-spacing: 0.07em;
+  color: var(--cream); text-transform: uppercase;
+  transition: border-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth),
+              transform 0.3s var(--ease-spring), background 0.3s var(--ease-smooth);
+}
+.sp:hover {
+  border-color: var(--red); color: var(--red);
+  background: rgba(230,48,37,0.08); transform: translateY(-2px);
+}
+
+/* ================================================================
+   PROCESS SECTION
+   ================================================================ */
+.proc-h {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: clamp(2.4rem,11vw,4.5rem); line-height: 0.9; margin-bottom: 28px;
+}
+.psteps { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.pstep {
+  background: var(--dim); padding: 26px 20px;
+  position: relative; overflow: hidden;
+  transition: background 0.35s var(--ease-smooth);
+}
+.pstep:hover { background: #181818; }
+.pstep::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 2px; background: var(--red);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.pstep:hover::after, .pstep:active::after { transform: scaleX(1); }
+.psn {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 3.2rem; color: rgba(245,240,232,0.04); line-height: 1; margin-bottom: 10px;
+}
+.psi { font-size: 1.3rem; margin-bottom: 8px; transition: transform 0.4s var(--ease-spring); }
+.pstep:hover .psi { transform: scale(1.15) translateY(-2px); }
+.pstep h3 {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 1.05rem; color: var(--white); margin-bottom: 6px;
+}
+.pstep p { font-size: 0.76rem; line-height: 1.65; color: var(--muted); }
+
+/* ================================================================
+   CLIENTS BAR
+   ================================================================ */
+.cbar { background: var(--dim); padding: 50px 20px; }
+.cbl {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.56rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--muted); text-align: center; margin-bottom: 28px;
+}
+.clogos { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
+.clogo {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 1.1rem; letter-spacing: 0.14em; color: var(--muted); opacity: 0.4;
+  transition: color 0.35s var(--ease-smooth), opacity 0.35s var(--ease-smooth),
+              transform 0.35s var(--ease-spring);
+}
+.clogo:hover { color: var(--white); opacity: 1; transform: translateY(-3px); }
+
+/* ================================================================
+   TESTIMONIAL SECTION
+   ================================================================ */
+.tblock { background: var(--black); padding: 60px 20px; }
+.tcard { max-width: 560px; margin: 0 auto; }
+.qm {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 5.5rem; color: rgba(230,48,37,0.07); line-height: 0.7;
+  display: block; margin-bottom: -12px;
+}
+.ttext {
+  font-size: clamp(0.95rem,4.2vw,1.3rem); line-height: 1.65;
+  font-style: italic; color: var(--cream); margin-bottom: 22px;
+}
+
+/* ================================================================
+   CONTACT SECTION
+   ================================================================ */
+.contact-s { background: var(--dim); }
+.cgrid { display: flex; flex-direction: column; gap: 36px; }
+.ch {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: clamp(3rem,17vw,6.5rem); line-height: 0.88;
+}
+.ch .r { color: var(--red); }
+.csub { margin-top: 14px; font-size: 0.86rem; line-height: 1.75; color: var(--muted); }
+
+/* Contact buttons */
+.contact-btns { display: flex; flex-direction: column; gap: 16px; }
+
+.contact-link {
+  display: flex; align-items: center; gap: 18px;
+  padding: 20px 22px; border-radius: 16px;
+  text-decoration: none; border: 1px solid var(--mid);
+  background: rgba(37,37,37,0.6); color: var(--white);
+  backdrop-filter: blur(8px);
+  transition: transform 0.4s var(--ease-spring),
+              border-color 0.35s var(--ease-smooth),
+              background 0.35s var(--ease-smooth),
+              box-shadow 0.4s var(--ease-smooth);
+  -webkit-tap-highlight-color: transparent;
+}
+.contact-link:hover {
+  transform: translateY(-5px);
+  background: rgba(30,30,30,0.9);
+}
+.instagram-btn:hover {
+  border-color: #e1306c;
+  box-shadow: 0 12px 40px rgba(225,48,108,0.25);
+}
+.whatsapp-btn:hover {
+  border-color: #25d366;
+  box-shadow: 0 12px 40px rgba(37,211,102,0.25);
+}
+
+.contact-link-icon {
+  width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.4s var(--ease-spring);
+}
+.contact-link:hover .contact-link-icon { transform: scale(1.1) rotate(-4deg); }
+.instagram-btn .contact-link-icon {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #fff;
+}
+.whatsapp-btn .contact-link-icon { background: #25d366; color: #fff; }
+.contact-link-icon svg { width: 22px; height: 22px; }
+
+.contact-link-label { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.contact-link-title {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 1.1rem; letter-spacing: 0.08em; color: var(--white);
+}
+.contact-link-sub {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.contact-link-arrow {
+  font-size: 1.2rem; color: var(--muted);
+  transition: transform 0.35s var(--ease-spring), color 0.3s;
+}
+.contact-link:hover .contact-link-arrow { transform: translateX(6px); color: var(--white); }
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+footer {
+  background: var(--black); padding: 32px 20px;
+  border-top: 1px solid var(--mid);
+  display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;
+}
+.flogo {
+  font-family: var(--font-display, 'Bebas Neue', 'Arial Black', sans-serif);
+  font-size: 1.9rem; letter-spacing: 0.1em; color: var(--white);
+  transition: letter-spacing 0.4s var(--ease-smooth), opacity 0.3s;
+}
+.flogo:hover { letter-spacing: 0.2em; opacity: 0.7; }
+.flinks { display: flex; gap: 22px; }
+.flinks a {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.3s var(--ease-smooth), transform 0.3s var(--ease-spring);
+}
+.flinks a:hover { color: var(--red); transform: translateY(-2px); }
+.fcp {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 0.52rem; color: var(--muted);
+}
+
+/* ================================================================
+   SCROLL REVEAL
+   ================================================================ */
+.rv {
+  opacity: 1; transform: none;
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.rv.animate-ready { opacity: 0; transform: translateY(24px); }
+.rv.animate-ready.vis { opacity: 1; transform: none; }
+
+/* Safety override — always show content after 1.5s */
+@keyframes forceVisible {
+  to { opacity: 1; transform: none; }
+}
+
+/* ================================================================
+   SMOOTH UI GLOBAL UPGRADES
+   — Applies buttery micro-interactions everywhere
+   ================================================================ */
+
+/* Smooth scroll on every scrollable container */
+* { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+
+/* Smooth font rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* All interactive elements get smooth pointer + select behavior */
+a, button, [onclick] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Filter buttons — smooth press feel */
+.fbtn {
+  transition: all 0.25s var(--ease-smooth);
+  transform: translateY(0);
+}
+.fbtn:hover  { transform: translateY(-2px); color: var(--white); border-color: rgba(255,255,255,0.3); }
+.fbtn:active { transform: scale(0.95) translateY(0); }
+.fbtn.active { transform: translateY(-1px); }
+
+/* Cards — smooth scale and shadow on hover */
+.pc {
+  transition: transform 0.4s var(--ease-spring),
+              box-shadow 0.4s var(--ease-smooth),
+              opacity 0.3s var(--ease-smooth) !important;
+}
+.pc:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+}
+.pc:active { transform: scale(0.97); }
+
+/* Skill pills — smooth hover */
+.sp {
+  transition: border-color 0.25s var(--ease-smooth),
+              color 0.25s var(--ease-smooth),
+              transform 0.25s var(--ease-spring),
+              background 0.25s var(--ease-smooth);
+}
+.sp:hover {
+  border-color: var(--red); color: var(--red);
+  transform: translateY(-2px);
+  background: rgba(230,48,37,0.06);
+  cursor: default;
+}
+
+/* Process steps — smooth underline reveal + lift */
+.pstep {
+  transition: background 0.3s var(--ease-smooth),
+              transform 0.35s var(--ease-spring);
+}
+.pstep:hover { transform: translateY(-3px); }
+
+/* Section labels — smooth line expand */
+.slabel::after {
+  transition: width 0.6s var(--ease-out);
+}
+
+/* Submit / CTA buttons */
+.sbtn {
+  transition: background 0.25s var(--ease-smooth),
+              transform 0.2s var(--ease-spring),
+              box-shadow 0.3s var(--ease-smooth);
+}
+.sbtn:hover {
+  background: var(--orange);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(230,48,37,0.35);
+}
+.sbtn:active { transform: scale(0.97) translateY(0); }
+
+/* Footer links */
+.flinks a {
+  transition: color 0.2s var(--ease-smooth), transform 0.25s var(--ease-spring);
+  display: inline-block;
+}
+.flinks a:hover { color: var(--red); transform: translateY(-2px); }
+
+/* Stats counter hover glow */
+.stat .sn {
+  transition: color 0.3s var(--ease-smooth), text-shadow 0.3s var(--ease-smooth);
+  display: inline-block;
+}
+.stat:hover .sn {
+  color: var(--red);
+  text-shadow: 0 0 30px rgba(230,48,37,0.4);
+}
+
+/* Ticker bar smooth infinite scroll */
+.tbar { overflow: hidden; }
+.tbar-inner { will-change: transform; }
+
+/* Nav scroll shrink effect via JS class */
+nav.scrolled { padding: 12px 20px; background: rgba(8,8,8,0.95); backdrop-filter: blur(12px); }
+
+/* Smooth image/video rendering */
+img, video { image-rendering: auto; }
+
+/* Reel wrap smooth scroll snap */
+.reel-wrap {
+  scroll-behavior: smooth;
+  scroll-padding: 20px;
+}
+
+/* Type badge pop on card hover */
+.type-badge {
+  transition: transform 0.3s var(--ease-spring), opacity 0.2s;
+}
+.pc:hover .type-badge { transform: translateY(-2px) scale(1.05); }
+
+/* Mute button smooth */
+.mute-btn {
+  transition: background 0.2s var(--ease-smooth),
+              border-color 0.2s var(--ease-smooth),
+              transform 0.2s var(--ease-spring),
+              opacity 0.2s var(--ease-smooth);
+}
+.mute-btn:hover { transform: scale(1.12); }
+.mute-btn:active { transform: scale(0.92); }
+
+/* Play circle smooth */
+.play-circle, .pause-icon {
+  transition: transform 0.25s var(--ease-spring),
+              background 0.2s var(--ease-smooth);
+}
+
+/* Contact link buttons */
+.contact-link {
+  transition: transform 0.3s var(--ease-spring),
+              border-color 0.25s var(--ease-smooth),
+              background 0.25s var(--ease-smooth),
+              box-shadow 0.3s var(--ease-smooth) !important;
+}
+
+/* Client logos */
+.clogo {
+  transition: color 0.25s var(--ease-smooth),
+              opacity 0.25s var(--ease-smooth),
+              transform 0.3s var(--ease-spring);
+  display: inline-block;
+}
+.clogo:hover { color: var(--white); opacity: 1; transform: translateY(-3px) scale(1.05); }
+
+/* ================================================================
+   DESKTOP CURSOR
+   ================================================================ */
+.cursor {
+  display: none;
+  position: fixed; width: 10px; height: 10px; background: var(--red);
+  border-radius: 50%; pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%); mix-blend-mode: difference;
+  transition: transform 0.15s var(--ease-smooth);
+}
+.cursor-ring {
+  display: none;
+  position: fixed; width: 36px; height: 36px;
+  border: 1px solid rgba(245,240,232,0.28); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width 0.3s var(--ease-spring), height 0.3s var(--ease-spring),
+              border-color 0.3s var(--ease-smooth);
+}
+
+/* ================================================================
+   RESPONSIVE BREAKPOINTS
+   ================================================================ */
+@media (min-width: 600px) { :root { --card-w: 40vw; } }
+
+@media (min-width: 768px) {
+  :root { --card-w: 240px; }
+  nav { padding: 24px 40px; }
+  section { padding: 90px 40px; }
+  .hero { padding: 0 40px 80px; }
+  .cbar, .tblock { padding: 80px 40px; }
+  .agrid { flex-direction: row; align-items: center; gap: 60px; }
+  .aframe { width: 220px; }
+  .expbadge { left: auto; right: -16px; bottom: -16px; }
+  .cgrid { flex-direction: row; align-items: flex-start; gap: 60px; }
+  .cgrid > * { flex: 1; }
+  footer { flex-direction: row; justify-content: space-between; text-align: left; }
+  .psteps { grid-template-columns: repeat(4,1fr); }
+}
+
+@media (min-width: 1024px) {
+  :root { --card-w: 220px; }
+  nav { padding: 28px 64px; }
+  section { padding: 110px 64px; }
+  .hero { padding: 0 64px 96px; }
+  .cbar, .tblock { padding: 96px 64px; }
+  footer { padding: 44px 64px; }
+  .reel-wrap { margin: 0; padding: 4px 0 16px; }
+  body { cursor: none; }
+  .cursor, .cursor-ring { display: block; }
+}
+
+/* Safety override */
+  h1 .ln span { opacity: 1; transform: translateY(0); }
+  .hero-desc  { opacity: 0.68 !important; transform: none !important; }
+  .hero-stats { opacity: 1 !important; transform: none !important; }
+  .hero-eyebrow { opacity: 1 !important; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur" style="display:none"></div>
+<div class="cursor-ring" id="cring" style="display:none"></div>
+
+
+
+<!-- ================================================================
+     NAVIGATION BAR
+     ──────────────
+     • Change "FRAME" (.nav-logo) to your brand/studio name
+     • Change @yourhandle to your real Instagram username
+     • Update the href on nav-ig to your Instagram profile URL
+     ================================================================ -->
+<nav>
+  <a href="#" class="nav-logo">FRAME</a>
+  <a href="https://instagram.com/yourhandle" target="_blank" class="nav-ig">
+    <span class="ig-dot"></span>@yourhandle
+  </a>
+</nav>
+
+
+
+
+<!-- ================================================================
+     HERO SECTION
+     ────────────
+     • Edit the three <h1> lines to change the main headline
+     • Edit .hero-desc — your short tagline sentence
+     • Edit the stats: 100+ Reels | 10M+ Views | 1.5yr Experience
+     ================================================================ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="phonegrid">
+    <div class="pgcol"><div class="pgf"></div><div class="pgf"></div><div class="pgf"></div></div>
+    <div class="pgcol"><div class="pgf"></div><div class="pgf"></div><div class="pgf"></div></div>
+    <div class="pgcol"><div class="pgf"></div><div class="pgf"></div><div class="pgf"></div></div>
+    <div class="pgcol"><div class="pgf"></div><div class="pgf"></div><div class="pgf"></div></div>
+  </div>
+  <div class="hero-grad"></div>
+
+  <!-- ── DECORATIVE CINEMATIC SVG IMAGE ── -->
+  <div class="hero-deco" aria-hidden="true">
+    <svg class="hero-deco-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer film reel ring -->
+      <circle cx="250" cy="250" r="220" stroke="rgba(230,48,37,0.08)" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <circle cx="250" cy="250" r="180" stroke="rgba(245,240,232,0.04)" stroke-width="1"/>
+      <!-- Inner reel hub -->
+      <circle cx="250" cy="250" r="60" stroke="rgba(230,48,37,0.15)" stroke-width="1.5"/>
+      <circle cx="250" cy="250" r="20" fill="rgba(230,48,37,0.12)" stroke="rgba(230,48,37,0.3)" stroke-width="1.5"/>
+      <!-- Reel spokes -->
+      <line x1="250" y1="190" x2="250" y2="70"  stroke="rgba(230,48,37,0.1)"  stroke-width="1.5"/>
+      <line x1="250" y1="310" x2="250" y2="430" stroke="rgba(230,48,37,0.1)"  stroke-width="1.5"/>
+      <line x1="190" y1="250" x2="70"  y2="250" stroke="rgba(230,48,37,0.1)"  stroke-width="1.5"/>
+      <line x1="310" y1="250" x2="430" y2="250" stroke="rgba(230,48,37,0.1)"  stroke-width="1.5"/>
+      <line x1="207" y1="207" x2="122" y2="122" stroke="rgba(230,48,37,0.06)" stroke-width="1.2"/>
+      <line x1="293" y1="293" x2="378" y2="378" stroke="rgba(230,48,37,0.06)" stroke-width="1.2"/>
+      <line x1="293" y1="207" x2="378" y2="122" stroke="rgba(230,48,37,0.06)" stroke-width="1.2"/>
+      <line x1="207" y1="293" x2="122" y2="378" stroke="rgba(230,48,37,0.06)" stroke-width="1.2"/>
+      <!-- Film sprocket holes around the ring -->
+      <circle cx="250" cy="32"  r="6" fill="rgba(230,48,37,0.12)"/>
+      <circle cx="250" cy="468" r="6" fill="rgba(230,48,37,0.12)"/>
+      <circle cx="32"  cy="250" r="6" fill="rgba(230,48,37,0.12)"/>
+      <circle cx="468" cy="250" r="6" fill="rgba(230,48,37,0.12)"/>
+      <circle cx="94"  cy="94"  r="5" fill="rgba(230,48,37,0.08)"/>
+      <circle cx="406" cy="94"  r="5" fill="rgba(230,48,37,0.08)"/>
+      <circle cx="94"  cy="406" r="5" fill="rgba(230,48,37,0.08)"/>
+      <circle cx="406" cy="406" r="5" fill="rgba(230,48,37,0.08)"/>
+      <!-- Play triangle at center -->
+      <path d="M237 228 L275 250 L237 272 Z" fill="rgba(230,48,37,0.25)" stroke="rgba(230,48,37,0.4)" stroke-width="1" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Instagram Video Editor</p>
+    <h1>
+      <span class="ln"><span>SCROLL</span></span>
+      <span class="ln"><span>STOPPING</span></span>
+      <span class="ln"><span><span class="accent">REELS</span></span></span>
+    </h1>
+    <p class="hero-desc">I edit Instagram videos that stop thumbs and grow accounts — reels & brand videos, crafted frame by frame in 9:16.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="sn">100+</div><div class="sl">Reels Edited</div></div>
+      <div class="stat"><div class="sn">10M+</div><div class="sl">Total Views</div></div>
+      <div class="stat"><div class="sn">1.5yr</div><div class="sl">Experience</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ================================================================
+     SCROLLING TICKER BAR
+     ─────────────────────
+     • Edit the <span> text items to change scrolling labels
+     • Items are duplicated to create a seamless infinite loop
+     ================================================================ -->
+<div class="tbar">
+  <div class="tbar-inner">
+    <span>Instagram Reels</span><span class="dot">●</span>
+    <span>Brand Videos</span><span class="dot">●</span>
+    <span>Reel Edits</span><span class="dot">●</span>
+    <span>Color Grading</span><span class="dot">●</span>
+    <span>9:16 Format</span><span class="dot">●</span>
+    <span>Sound Design</span><span class="dot">●</span>
+    <span>Motion Graphics</span><span class="dot">●</span>
+    <span>Fast Delivery</span><span class="dot">●</span>
+    <span>Instagram Reels</span><span class="dot">●</span>
+    <span>Brand Videos</span><span class="dot">●</span>
+    <span>Reel Edits</span><span class="dot">●</span>
+    <span>Color Grading</span><span class="dot">●</span>
+    <span>9:16 Format</span><span class="dot">●</span>
+    <span>Sound Design</span><span class="dot">●</span>
+    <span>Motion Graphics</span><span class="dot">●</span>
+    <span>Fast Delivery</span><span class="dot">●</span>
+  </div>
+</div>
+
+
+
+
+<!-- ================================================================
+     WORK / PORTFOLIO SECTION
+     ─────────────────────────
+     • Filter buttons order: Edits | Brand Reels | All
+     • "All" tab shows videos in random shuffled order
+     • TO ADD/REMOVE VIDEOS → scroll down to the <script> block
+       at the bottom and find the VIDEOS CONFIG comment
+     ================================================================ -->
+<section id="work" class="rv">
+  <div class="slabel">Selected Work — 2025/26</div>
+  <h2 class="work-h">MY<br>WORK</h2>
+
+  <div class="filter-bar">
+    <button class="fbtn active" onclick="filterWork(this,'edit')">Edits <span class="fcount" id="count-edit">14</span></button>
+    <button class="fbtn" onclick="filterWork(this,'brand')">Brand Reels <span class="fcount" id="count-brand">14</span></button>
+    <button class="fbtn" onclick="filterWork(this,'all')">All <span class="fcount" id="count-all">28</span></button>
+  </div>
+
+  <div class="reel-wrap" id="reelWrap">
+    <div class="reel-row" id="reelRow">
+      <!-- BRAND — brand edits/0112 (1)(5).mov -->
+      <div class="pc c1" data-type="brand">
+        <video src="brand%20edits/0112%20%281%29%285%29.mov" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/0203(2).mov -->
+      <div class="pc c2" data-type="brand">
+        <video src="brand%20edits/0203%282%29.mov" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/0207.mov -->
+      <div class="pc c3" data-type="brand">
+        <video src="brand%20edits/0207.mov" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20250813013206.mp4 -->
+      <div class="pc c4" data-type="brand">
+        <video src="brand%20edits/lv_0_20250813013206.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20250826212518.mp4 -->
+      <div class="pc c5" data-type="brand">
+        <video src="brand%20edits/lv_0_20250826212518.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20250830000206.mp4 -->
+      <div class="pc c6" data-type="brand">
+        <video src="brand%20edits/lv_0_20250830000206.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20250923154046.mp4 -->
+      <div class="pc c7" data-type="brand">
+        <video src="brand%20edits/lv_0_20250923154046.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20250927004922.mp4 -->
+      <div class="pc c8" data-type="brand">
+        <video src="brand%20edits/lv_0_20250927004922.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20251004183222.mp4 -->
+      <div class="pc c1" data-type="brand">
+        <video src="brand%20edits/lv_0_20251004183222.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20251011022651.mp4 -->
+      <div class="pc c2" data-type="brand">
+        <video src="brand%20edits/lv_0_20251011022651.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20251011094954.mp4 -->
+      <div class="pc c3" data-type="brand">
+        <video src="brand%20edits/lv_0_20251011094954.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20251015234409.mp4 -->
+      <div class="pc c4" data-type="brand">
+        <video src="brand%20edits/lv_0_20251015234409.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20251019181437.mp4 -->
+      <div class="pc c5" data-type="brand">
+        <video src="brand%20edits/lv_0_20251019181437.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- BRAND — brand edits/lv_0_20251022004610.mp4 -->
+      <div class="pc c6" data-type="brand">
+        <video src="brand%20edits/lv_0_20251022004610.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">BRAND</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge brand">Brand</div>
+        <div class="pinfo">
+          <div class="pdur">· Brand Video</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/0217.mov -->
+      <div class="pc c7" data-type="edit">
+        <video src="edits/0217.mov" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250730163402.mp4 -->
+      <div class="pc c8" data-type="edit">
+        <video src="edits/lv_0_20250730163402.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250731233131.mp4 -->
+      <div class="pc c1" data-type="edit">
+        <video src="edits/lv_0_20250731233131.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250815171208.mp4 -->
+      <div class="pc c2" data-type="edit">
+        <video src="edits/lv_0_20250815171208.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250824185955.mp4 -->
+      <div class="pc c3" data-type="edit">
+        <video src="edits/lv_0_20250824185955.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250905160346.mp4 -->
+      <div class="pc c4" data-type="edit">
+        <video src="edits/lv_0_20250905160346.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250906174640.mp4 -->
+      <div class="pc c5" data-type="edit">
+        <video src="edits/lv_0_20250906174640.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250906181314.mp4 -->
+      <div class="pc c6" data-type="edit">
+        <video src="edits/lv_0_20250906181314.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250909215515.mp4 -->
+      <div class="pc c7" data-type="edit">
+        <video src="edits/lv_0_20250909215515.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250923020202.mp4 -->
+      <div class="pc c8" data-type="edit">
+        <video src="edits/lv_0_20250923020202.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250925222358.mp4 -->
+      <div class="pc c1" data-type="edit">
+        <video src="edits/lv_0_20250925222358.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20250927112248.mp4 -->
+      <div class="pc c2" data-type="edit">
+        <video src="edits/lv_0_20250927112248.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20251007224126.mp4 -->
+      <div class="pc c3" data-type="edit">
+        <video src="edits/lv_0_20251007224126.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+      <!-- EDIT — edits/lv_0_20251029193502.mp4 -->
+      <div class="pc c4" data-type="edit">
+        <video src="edits/lv_0_20251029193502.mp4" playsinline webkit-playsinline preload="metadata" muted loop></video>
+        <div class="pc-fallback">REEL</div>
+        <div class="pov"></div>
+        <button class="play-btn" aria-label="Play / Pause" onclick="togglePlay(this)">
+          <div class="play-circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 1.5L13 7L4 12.5V1.5Z" fill="#f5f0e8"/></svg></div>
+          <div class="pause-icon"><span></span><span></span></div>
+        </button>
+        <button class="mute-btn" onclick="toggleMute(this)" aria-label="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-waves"/>
+            <line x1="3" y1="3" x2="21" y2="21" class="mute-line" stroke="#e63025" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="type-badge edit">Edit</div>
+        <div class="pinfo">
+          <div class="pdur">· Reel</div>
+        </div>
+      </div>
+
+    </div><!-- /reel-row -->
+  </div><!-- /reel-wrap -->
+
+  <div class="swipe-hint rv">
+    <span>Swipe to explore</span>
+    <span class="sarrow">→</span>
+  </div>
+</section>
+
+
+
+
+<!-- ================================================================
+     ABOUT SECTION
+     ──────────────
+     • Edit the two <p> paragraphs — your personal bio text
+     • Edit expbadge numbers (4+ Years Editing)
+     • Add/remove skill pills inside .spills
+     • To add a real profile photo:
+         Replace <div class="abg">...</div> with:
+         <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover;">
+     ================================================================ -->
+<section class="about-s rv" id="about">
+  <div class="slabel">About Me</div>
+  <div class="agrid">
+    <div class="avis rv">
+      <div class="aframe">
+        <!-- Cinematic poster SVG — replace with your photo if desired -->
+        <div class="abg">
+          <!-- Decorative film strip / camera SVG -->
+          <svg class="about-svg" viewBox="0 0 200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Film strip left edge -->
+            <rect x="8"  y="0"   width="18" height="360" fill="rgba(0,0,0,0.5)"/>
+            <rect x="10" y="12"  width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="44"  width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="76"  width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="108" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="140" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="172" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="204" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="236" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="268" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="300" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="10" y="332" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <!-- Film strip right edge -->
+            <rect x="174" y="0"   width="18" height="360" fill="rgba(0,0,0,0.5)"/>
+            <rect x="176" y="12"  width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="44"  width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="76"  width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="108" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="140" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="172" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="204" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="236" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="268" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="300" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <rect x="176" y="332" width="14" height="20" rx="2" fill="rgba(230,48,37,0.4)"/>
+            <!-- Central camera lens -->
+            <circle cx="100" cy="160" r="58" stroke="rgba(230,48,37,0.25)" stroke-width="2"/>
+            <circle cx="100" cy="160" r="44" stroke="rgba(245,240,232,0.12)" stroke-width="1.5"/>
+            <circle cx="100" cy="160" r="30" fill="rgba(230,48,37,0.08)" stroke="rgba(230,48,37,0.3)" stroke-width="1.5"/>
+            <circle cx="100" cy="160" r="12" fill="rgba(230,48,37,0.2)"/>
+            <!-- Lens aperture blades -->
+            <line x1="100" y1="102" x2="100" y2="218" stroke="rgba(245,240,232,0.06)" stroke-width="1"/>
+            <line x1="42"  y1="160" x2="158" y2="160" stroke="rgba(245,240,232,0.06)" stroke-width="1"/>
+            <line x1="59"  y1="119" x2="141" y2="201" stroke="rgba(245,240,232,0.04)" stroke-width="1"/>
+            <line x1="141" y1="119" x2="59"  y2="201" stroke="rgba(245,240,232,0.04)" stroke-width="1"/>
+            <!-- Flash circle top right -->
+            <circle cx="152" cy="60" r="14" stroke="rgba(230,48,37,0.2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <circle cx="152" cy="60" r="6"  fill="rgba(230,48,37,0.15)"/>
+            <!-- FRAME text -->
+            <text x="100" y="290" font-family="Arial Black, sans-serif" font-size="22" font-weight="900"
+              fill="rgba(230,48,37,0.35)" text-anchor="middle" letter-spacing="8">FRAME</text>
+            <text x="100" y="310" font-family="Courier New, monospace" font-size="8"
+              fill="rgba(245,240,232,0.2)" text-anchor="middle" letter-spacing="3">VIDEO EDITOR</text>
+          </svg>
+        </div>
+        <div class="a-bar"></div>
+      </div>
+      <div class="expbadge">
+        <div class="en">1.5+</div>
+        <div class="el">Years<br>Editing</div>
+      </div>
+    </div>
+    <div class="atxt rv">
+      <h2>THE EDIT IS<br>EVERYTHING</h2>
+      <p>I'm an Instagram video editor focused on content that actually performs. Personal Reels that grow creator accounts, and brand videos that drive real engagement.</p>
+      <p>Every edit is made for the 9:16 screen — built to stop scrolls, hold attention, and get saved.</p>
+      <div class="spills">
+        <span class="sp">DaVinci Resolve</span>
+        <span class="sp">CapCut</span>
+        <span class="sp">Color Grading</span>
+        <span class="sp">Motion Graphics</span>
+        <span class="sp">Subtitles</span>
+        <span class="sp">Transitions</span>
+        <span class="sp">9:16 Format</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ================================================================
+     PROCESS SECTION
+     ────────────────
+     • 4 steps: Brief → Rough Cut → Polish & Color → Deliver
+     • Edit each .pstep <h3> title and <p> description text
+     • Add more steps by duplicating a .pstep div
+     ================================================================ -->
+<section id="process">
+  <div class="slabel">How I Work</div>
+  <h2 class="proc-h rv">MY EDITING<br>PROCESS</h2>
+  <div class="psteps">
+    <div class="pstep rv"><div class="psn">01</div><div class="psi">🎬</div><h3>Brief & Vision</h3><p>Align on goals, audience & aesthetic before touching a frame.</p></div>
+    <div class="pstep rv"><div class="psn">02</div><div class="psi">✂️</div><h3>Rough Cut</h3><p>Best clips picked, structure built, synced to music. First version sent.</p></div>
+    <div class="pstep rv"><div class="psn">03</div><div class="psi">🎨</div><h3>Polish & Color</h3><p>Color grading, transitions, text, sound — refined to your brand.</p></div>
+    <div class="pstep rv"><div class="psn">04</div><div class="psi">🚀</div><h3>Deliver</h3><p>Final 9:16 export ready to post. Revisions included.</p></div>
+  </div>
+</section>
+
+
+
+
+<!-- ================================================================
+     CLIENTS / TRUSTED BY BAR
+     ─────────────────────────
+     • Replace the .clogo span text with your real client names
+     • Add or remove spans as needed
+     ================================================================ -->
+<div class="cbar rv">
+  <p class="cbl">Trusted by creators &amp; brands</p>
+  <div class="clogos">
+    <span class="clogo">BRANDCO</span>
+    <span class="clogo">FITLIFE</span>
+    <span class="clogo">LUXORA</span>
+    <span class="clogo">NOVALAB</span>
+    <span class="clogo">ZESTCO</span>
+    <span class="clogo">PIXELHAUS</span>
+  </div>
+</div>
+
+
+
+
+<!-- ================================================================
+     TESTIMONIAL SECTION
+     ────────────────────
+     • Edit .ttext — the quote from your client
+     • To add the author back:
+         <p class="tauth">— Name, Title @ Brand</p>
+     • To remove this whole section, delete the <div class="tblock">
+     ================================================================ -->
+<div class="tblock rv">
+  <div class="tcard">
+    <span class="qm">"</span>
+    <p class="ttext">Our Instagram reels went from 10K to 2M+ views in one month. The pacing and music sync is unlike anything we had before.</p>
+  </div>
+</div>
+
+
+
+
+<!-- ================================================================
+     CONTACT SECTION
+     ────────────────
+     ★ IMPORTANT — UPDATE THESE TWO LINKS:
+
+     Instagram DM:
+       Find: href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME"
+       Replace YOUR_INSTAGRAM_USERNAME with your actual handle
+       Example: href="https://ig.me/m/frames.edit"
+
+     WhatsApp DM:
+       Find: href="https://wa.me/919999999999?text=..."
+       Replace 919999999999 with your number (no spaces or +)
+       Example India +91 98765 43210 → 919876543210
+     ================================================================ -->
+<section class="contact-s" id="contact">
+  <div class="slabel">Get In Touch</div>
+  <div class="cgrid">
+    <div class="rv">
+      <h2 class="ch">LET'S<br>MAKE<br><span class="r">REELS</span></h2>
+      <p class="csub">Got a project? Drop a message and let's create something people actually stop to watch.</p>
+    </div>
+    <!-- ▼▼▼ CONTACT BUTTONS — update the href links below ▼▼▼ -->
+    <div class="cform rv contact-btns">
+
+      <!-- Instagram DM Button — replace YOUR_INSTAGRAM_USERNAME with your handle -->
+      <a
+        href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-link instagram-btn"
+        aria-label="Message on Instagram"
+      >
+        <span class="contact-link-icon">
+          <!-- Instagram SVG icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="contact-link-label">
+          <span class="contact-link-title">Instagram</span>
+          <span class="contact-link-sub">Send a DM</span>
+        </span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+
+      <!-- WhatsApp DM Button — replace 919999999999 with your full number (country code + number, no spaces) -->
+      <a
+        href="https://wa.me/919999999999?text=Hi%2C%20I%20saw%20your%20portfolio%20and%20I%27m%20interested%20in%20working%20with%20you!"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-link whatsapp-btn"
+        aria-label="Message on WhatsApp"
+      >
+        <span class="contact-link-icon">
+          <!-- WhatsApp SVG icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </span>
+        <span class="contact-link-label">
+          <span class="contact-link-title">WhatsApp</span>
+          <span class="contact-link-sub">Send a message</span>
+        </span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+
+    </div>
+    <!-- ▲▲▲ END CONTACT BUTTONS ▲▲▲ -->
+  </div>
+</section>
+
+
+
+
+<!-- ================================================================
+     FOOTER
+     ───────
+     • Edit "FRAME" in .flogo — your brand name
+     • Update .flinks <a> href and text — your social media links
+     • Edit .fcp — the copyright text at the bottom
+     ================================================================ -->
+<footer>
+  <div class="flogo">FRAME</div>
+  <div class="flinks">
+    <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+    <a href="/cdn-cgi/l/email-protection#fd849288bd98909c9491d39e9290">Email</a>
+  </div>
+  <p class="fcp">© 2025 Frame — Instagram Video Editor</p>
+</footer>
+
+<script>
+/*
+╔══════════════════════════════════════════════════════════════════╗
+║                     JAVASCRIPT SECTION                           ║
+║                                                                  ║
+║  This block handles:                                             ║
+║   • Video poster thumbnail capture (first frame)                 ║
+║   • Scroll-into-view autoplay (mobile + desktop)                 ║
+║   • Hover-to-play (desktop mouse)                                ║
+║   • Play / Pause / Mute toggle                                   ║
+║   • Filter (Edits / Brand Reels / All with shuffle)              ║
+║   • Drag-to-scroll (desktop)                                     ║
+║   • Desktop custom cursor                                        ║
+║   • Scroll reveal animations                                     ║
+╚══════════════════════════════════════════════════════════════════╝
+*/
+// ════════════════════════════════════════════════════════
+//  POSTER THUMBNAIL — robust multi-attempt capture
+// ════════════════════════════════════════════════════════
+function capturePoster(video, card, attempt) {
+  attempt = attempt || 0;
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width  = video.videoWidth  || 360;
+    canvas.height = video.videoHeight || 640;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    // Check if frame is blank (all black pixels = failed capture)
+    const data = ctx.getImageData(0, 0, Math.min(40, canvas.width), Math.min(40, canvas.height)).data;
+    let totalBrightness = 0;
+    for (let i = 0; i < data.length; i += 4) totalBrightness += data[i] + data[i+1] + data[i+2];
+    const avgBrightness = totalBrightness / (data.length / 4 * 3);
+
+    if (avgBrightness < 5 && attempt < 6) {
+      // Frame is black — retry at a later timestamp
+      const retryTimes = [0.1, 0.5, 1.0, 2.0, 3.0, 5.0];
+      const nextTime = retryTimes[attempt] || 0.5;
+      try { video.currentTime = nextTime; } catch(e) {}
+      setTimeout(() => capturePoster(video, card, attempt + 1), 200);
+      return;
+    }
+
+    const dataURL = canvas.toDataURL('image/jpeg', 0.85);
+    card.style.backgroundImage    = `url(${dataURL})`;
+    card.style.backgroundSize     = 'cover';
+    card.style.backgroundPosition = 'center';
+    card.classList.add('has-poster');
+
+  } catch(e) {
+    // Canvas tainted or codec blocked — use live canvas overlay instead
+    useLiveCanvasFallback(video, card);
+  }
+}
+
+// Live canvas fallback — draws video frames directly onto a canvas overlay
+// Works when drawImage on an offscreen canvas fails
+function useLiveCanvasFallback(video, card) {
+  if (card.querySelector('.live-canvas')) return; // already attached
+  const canvas  = document.createElement('canvas');
+  canvas.className = 'live-canvas';
+  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;';
+  card.insertBefore(canvas, card.firstChild);
+
+  const ctx = canvas.getContext('2d');
+  let rafId = null;
+
+  const draw = () => {
+    if (video.readyState >= 2 && !video.paused) {
+      canvas.width  = video.videoWidth  || canvas.offsetWidth;
+      canvas.height = video.videoHeight || canvas.offsetHeight;
+      try { ctx.drawImage(video, 0, 0, canvas.width, canvas.height); } catch(e) {}
+    }
+    rafId = requestAnimationFrame(draw);
+  };
+
+  video.addEventListener('play',  () => { if (!rafId) draw(); });
+  video.addEventListener('pause', () => { cancelAnimationFrame(rafId); rafId = null; });
+  if (!video.paused) draw();
+  card.classList.add('has-poster', 'loaded');
+}
+
+// ════════════════════════════════════════════════════════
+//  VIDEO INIT — poster capture + hover (desktop)
+//              + scroll-into-view autoplay (mobile & desktop)
+// ════════════════════════════════════════════════════════
+
+// ── Scroll-into-view autoplay (works on phone + desktop) ─
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const card  = entry.target;
+    const video = card.querySelector('video');
+    if (!video) return;
+    const playBtn = card.querySelector('.play-btn');
+
+    if (entry.isIntersecting) {
+      // Mute all other playing videos first
+      document.querySelectorAll('#reelRow video').forEach(v => {
+        if (v !== video && !v.paused) {
+          v.pause();
+          try { v.currentTime = 0.001; } catch(e) {}
+          const pb = v.closest('.pc').querySelector('.play-btn');
+          if (pb) pb.classList.remove('playing');
+          v.closest('.pc').classList.remove('hovering');
+          syncMuteBtn(v.closest('.pc'), true);
+          v.muted = true;
+        }
+      });
+
+      // Play with audio — try unmuted first, fall back to muted
+      video.muted = false;
+      const p = video.play();
+      if (p !== undefined) {
+        p.catch(() => {
+          // Browser blocked unmuted autoplay — play muted instead
+          video.muted = true;
+          video.play().catch(() => {});
+        });
+      }
+      if (playBtn) playBtn.classList.add('playing');
+      card.classList.add('hovering');
+      syncMuteBtn(card, video.muted);
+    } else {
+      // Card scrolled away — pause & reset
+      video.pause();
+      try { video.currentTime = 0.001; } catch(e) {}
+      video.muted = true;
+      if (playBtn) playBtn.classList.remove('playing');
+      card.classList.remove('hovering');
+      syncMuteBtn(card, true);
+    }
+  });
+}, {
+  root: document.getElementById('reelWrap'),
+  threshold: 0.55
+});
+
+document.querySelectorAll('#reelRow .pc').forEach(card => {
+  const video = card.querySelector('video');
+  if (!video) return;
+
+  let hoverTimer     = null;
+
+  // ── Capture first frame as poster thumbnail ──────────
+  let posterCaptured = false;
+  let captureAttempts = 0;
+
+  const tryCapture = () => {
+    if (posterCaptured) return;
+    if (video.readyState >= 2 && video.videoWidth > 0) {
+      captureAttempts++;
+      capturePoster(video, card, 0);
+      // Mark loaded immediately so fallback gradient hides
+      card.classList.add('loaded');
+      // Set flag after first real attempt
+      setTimeout(() => { posterCaptured = (card.classList.contains('has-poster')); }, 800);
+    }
+  };
+
+  // Listen on multiple events for maximum compatibility
+  video.addEventListener('loadeddata',     tryCapture);
+  video.addEventListener('loadedmetadata', tryCapture);
+  video.addEventListener('canplay',        tryCapture);
+  video.addEventListener('seeked', () => {
+    if (!posterCaptured) {
+      capturePoster(video, card, captureAttempts);
+    }
+  });
+  if (video.readyState >= 2) tryCapture();
+
+  // ── Observe card for scroll-autoplay ────────────────
+  videoObserver.observe(card);
+
+  // ── Desktop hover: play with audio on mouseenter ────
+  card.addEventListener('mouseenter', () => {
+    hoverTimer = setTimeout(() => {
+      // Mute and pause all other videos
+      document.querySelectorAll('#reelRow video').forEach(v => {
+        if (v !== video && !v.paused) {
+          v.pause();
+          try { v.currentTime = 0.001; } catch(e) {}
+          const pb = v.closest('.pc').querySelector('.play-btn');
+          if (pb) pb.classList.remove('playing');
+          v.closest('.pc').classList.remove('hovering');
+          v.muted = true;
+          syncMuteBtn(v.closest('.pc'), true);
+        }
+      });
+      // Play with audio, fallback to muted if browser blocks
+      video.muted = false;
+      const p = video.play();
+      if (p !== undefined) {
+        p.catch(() => { video.muted = true; video.play().catch(() => {}); });
+      }
+      const pb = card.querySelector('.play-btn');
+      if (pb) pb.classList.add('playing');
+      card.classList.add('hovering');
+      syncMuteBtn(card, video.muted);
+    }, 150);
+  });
+
+  card.addEventListener('mouseleave', () => {
+    clearTimeout(hoverTimer);
+    const rect     = card.getBoundingClientRect();
+    const wrapRect = document.getElementById('reelWrap').getBoundingClientRect();
+    const visible  = (Math.min(rect.right, wrapRect.right) - Math.max(rect.left, wrapRect.left)) / rect.width;
+    if (visible < 0.55) {
+      video.pause();
+      try { video.currentTime = 0.001; } catch(e) {}
+      video.muted = true;
+      const pb = card.querySelector('.play-btn');
+      if (pb) pb.classList.remove('playing');
+      card.classList.remove('hovering');
+      syncMuteBtn(card, true);
+    }
+  });
+
+  // ── Tap play button ──────────────────────────────────
+  // Muted autoplay → tap unmutes
+  // Paused → tap plays with sound
+  // Playing with sound → tap pauses
+  const playBtn = card.querySelector('.play-btn');
+  if (playBtn) {
+    playBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!video.paused && video.muted) {
+        // Playing muted → unmute on tap
+        video.muted = false;
+        syncMuteBtn(card, false);
+        // Mute all others
+        document.querySelectorAll('#reelRow .pc').forEach(oc => {
+          if (oc !== card) {
+            const ov = oc.querySelector('video');
+            if (ov && !ov.muted) { ov.muted = true; syncMuteBtn(oc, true); }
+          }
+        });
+      } else {
+        togglePlay(playBtn);
+      }
+    });
+  }
+
+  // Hide card if video file not found
+  video.addEventListener('error', () => { card.style.display = 'none'; });
+});
+
+// ════════════════════════════════════════════════════════
+//  PLAY / PAUSE (tap toggle)
+// ════════════════════════════════════════════════════════
+function togglePlay(btn) {
+  const card  = btn.closest('.pc');
+  const video = card.querySelector('video');
+  if (!video) return;
+
+  // Pause all others
+  document.querySelectorAll('#reelRow video').forEach(v => {
+    if (v !== video) {
+      v.pause();
+      try { v.currentTime = 0.001; } catch(e) {}
+      const pb = v.closest('.pc').querySelector('.play-btn');
+      if (pb) pb.classList.remove('playing');
+      v.closest('.pc').classList.remove('hovering');
+      v.muted = true;
+      syncMuteBtn(v.closest('.pc'), true);
+    }
+  });
+
+  if (video.paused) {
+    video.muted = false;
+    const p = video.play();
+    if (p !== undefined) p.catch(() => { video.muted = true; video.play(); });
+    btn.classList.add('playing');
+    syncMuteBtn(card, false);
+  } else {
+    video.pause();
+    btn.classList.remove('playing');
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  MUTE BUTTON SYNC — keeps icon in sync with video state
+// ════════════════════════════════════════════════════════
+function syncMuteBtn(card, isMuted) {
+  const btn = card.querySelector('.mute-btn');
+  if (!btn) return;
+  if (isMuted) {
+    btn.classList.add('is-muted');
+    btn.setAttribute('aria-label', 'Unmute');
+  } else {
+    btn.classList.remove('is-muted');
+    btn.setAttribute('aria-label', 'Mute');
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  MUTE / UNMUTE — clicking audio button
+// ════════════════════════════════════════════════════════
+function toggleMute(btn) {
+  const card  = btn.closest('.pc');
+  const video = card.querySelector('video');
+  if (!video) return;
+
+  if (video.muted) {
+    // Currently muted → unmute
+    // If video is paused (hasn't started yet), start it first
+    if (video.paused) {
+      video.muted = false;
+      video.play().catch(() => { video.muted = true; });
+      card.querySelector('.play-btn').classList.add('playing');
+    } else {
+      video.muted = false;
+    }
+    // Mute all other playing videos
+    document.querySelectorAll('#reelRow .pc').forEach(otherCard => {
+      if (otherCard !== card) {
+        const v = otherCard.querySelector('video');
+        if (v && !v.muted) {
+          v.muted = true;
+          syncMuteBtn(otherCard, true);
+        }
+      }
+    });
+  } else {
+    // Currently unmuted → mute
+    video.muted = true;
+  }
+  syncMuteBtn(card, video.muted);
+}
+
+// ════════════════════════════════════════════════════════
+//  FILTER — All tab shows shuffled order
+// ════════════════════════════════════════════════════════
+function shuffleCards(row) {
+  const cards = Array.from(row.querySelectorAll('.pc'));
+  // Fisher-Yates shuffle
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    row.appendChild(cards[j]);
+    cards.splice(j, 1);
+    cards.splice(i, 0, row.children[row.children.length - 1]);
+  }
+}
+
+// Store original order once
+const reelRow = document.getElementById('reelRow');
+const originalOrder = Array.from(reelRow.querySelectorAll('.pc'));
+
+function filterWork(btn, type) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // pause all videos
+  document.querySelectorAll('#reelRow video').forEach(v => {
+    v.pause();
+    const pb = v.closest('.pc').querySelector('.play-btn');
+    if (pb) pb.classList.remove('playing');
+    v.closest('.pc').classList.remove('hovering');
+  });
+
+  if (type === 'all') {
+    // Restore all cards then shuffle
+    originalOrder.forEach(c => {
+      reelRow.appendChild(c);
+      c.style.display = '';
+      videoObserver.observe(c);
+    });
+    shuffleCards(reelRow);
+    // Fade them all in
+    reelRow.querySelectorAll('.pc').forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.94)';
+      setTimeout(() => {
+        card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1)';
+      }, i * 40);
+    });
+  } else {
+    // Restore original order first, then filter
+    originalOrder.forEach(c => reelRow.appendChild(c));
+    reelRow.querySelectorAll('.pc').forEach(card => {
+      const show = card.dataset.type === type;
+      if (show) {
+        card.style.display = '';
+        videoObserver.observe(card);
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.94)';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        }));
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.94)';
+        setTimeout(() => { card.style.display = 'none'; }, 220);
+      }
+    });
+  }
+
+  setTimeout(() => { document.getElementById('reelWrap').scrollLeft = 0; }, 60);
+}
+
+// ── Default filter on load: show Edits first ────────────
+window.addEventListener('DOMContentLoaded', () => {
+  const editBtn = document.querySelector('.fbtn.active');
+  if (editBtn) filterWork(editBtn, 'edit');
+});
+
+// ════════════════════════════════════════════════════════
+//  DRAG TO SCROLL (desktop)
+// ════════════════════════════════════════════════════════
+const wrap = document.getElementById('reelWrap');
+let isDragging = false, startX, scrollStart;
+wrap.addEventListener('mousedown', e => {
+  // Don't hijack button clicks
+  if (e.target.closest('button')) return;
+  isDragging  = true;
+  startX      = e.pageX - wrap.offsetLeft;
+  scrollStart = wrap.scrollLeft;
+  wrap.style.cursor = 'grabbing';
+});
+wrap.addEventListener('mouseleave', () => { isDragging = false; wrap.style.cursor = 'grab'; });
+wrap.addEventListener('mouseup',    () => { isDragging = false; wrap.style.cursor = 'grab'; });
+wrap.addEventListener('mousemove',  e => {
+  if (!isDragging) return;
+  e.preventDefault();
+  wrap.scrollLeft = scrollStart - (e.pageX - wrap.offsetLeft - startX) * 1.4;
+});
+
+// ════════════════════════════════════════════════════════
+//  DESKTOP CURSOR
+// ════════════════════════════════════════════════════════
+if (window.innerWidth >= 1024) {
+  const cur   = document.getElementById('cur');
+  const cring = document.getElementById('cring');
+  if (cur)   cur.style.display = 'block';
+  if (cring) cring.style.display = 'block';
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (cur) { cur.style.left = mx + 'px'; cur.style.top = my + 'px'; }
+  });
+  (function loop() {
+    rx += (mx - rx) * 0.11; ry += (my - ry) * 0.11;
+    if (cring) { cring.style.left = rx + 'px'; cring.style.top = ry + 'px'; }
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a, button, .pc').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      if (cring) { cring.style.width='52px'; cring.style.height='52px'; cring.style.borderColor='rgba(230,48,37,0.65)'; }
+    });
+    el.addEventListener('mouseleave', () => {
+      if (cring) { cring.style.width='36px'; cring.style.height='36px'; cring.style.borderColor='rgba(245,240,232,0.28)'; }
+    });
+  });
+}
+
+// ════════════════════════════════════════════════════════
+//  SMOOTH UI — Nav shrink + animated stat counters
+// ════════════════════════════════════════════════════════
+
+// Nav shrinks on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// Count-up animation for hero stats
+function animateCounter(el, target, suffix, duration) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const isDecimal = target % 1 !== 0;
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = isDecimal ? start.toFixed(1) + suffix : Math.floor(start) + suffix;
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+setTimeout(() => {
+  const s = [
+    { sel: '.hero-stats .stat:nth-child(1) .sn', val: 100, suf: '+' },
+    { sel: '.hero-stats .stat:nth-child(2) .sn', val: 10,  suf: 'M+' },
+    { sel: '.hero-stats .stat:nth-child(3) .sn', val: 1.5, suf: 'yr' },
+  ];
+  s.forEach(({ sel, val, suf }) => {
+    const el = document.querySelector(sel);
+    if (el) animateCounter(el, val, suf, 1200);
+  });
+}, 900);
+
+// ════════════════════════════════════════════════════════
+//  SCROLL REVEAL — staggered entrance animations
+// ════════════════════════════════════════════════════════
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('vis');
+      // Stagger children for a cascading reveal effect
+      e.target.querySelectorAll('.pstep, .sp, .clogo').forEach((child, i) => {
+        child.style.transitionDelay = (i * 0.055) + 's';
+      });
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv').forEach(el => {
+  el.classList.add('animate-ready');
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
